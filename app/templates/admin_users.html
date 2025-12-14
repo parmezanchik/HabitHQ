@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel wide">
+  <div class="row between">
+    <div>
+      <div class="k">ADMIN / USERS</div>
+      <h2>users</h2>
+      <div class="muted">search, ban, role, reset password, delete</div>
+    </div>
+
+    <form method="get" action="/admin/users" class="inline row">
+      <input name="q" value="{{ q }}" placeholder="search email/username" />
+      <button class="btn" type="submit">find</button>
+    </form>
+  </div>
+
+  <div class="table">
+    {% for u in users %}
+      <div class="tr">
+        <div class="td">
+          <div class="title">{{ u.username }}</div>
+          <div class="muted">{{ u.email }} • id={{ u.id }} • admin={{ u.is_admin }} • active={{ u.is_active }}</div>
+        </div>
+
+        <div class="td right">
+          <form method="post" action="/admin/users/{{ u.id }}/toggle_active" class="inline">
+            <button class="btn {{ 'danger' if u.is_active else 'primary' }}" type="submit">
+              {{ 'ban' if u.is_active else 'unban' }}
+            </button>
+          </form>
+
+          <form method="post" action="/admin/users/{{ u.id }}/toggle_admin" class="inline">
+            <button class="btn" type="submit">{{ 'remove admin' if u.is_admin else 'make admin' }}</button>
+          </form>
+
+          <form method="post" action="/admin/users/{{ u.id }}/reset_password" class="inline row">
+            <input name="new_password" type="password" placeholder="new pass" required minlength="6" />
+            <button class="btn primary" type="submit">reset</button>
+          </form>
+
+          <form method="post" action="/admin/users/{{ u.id }}/delete" class="inline">
+            <button class="btn danger" type="submit">delete</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

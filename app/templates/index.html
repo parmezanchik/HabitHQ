@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="panel">
+    <div class="k">SYSTEM</div>
+    <h1>Track habits like a console.</h1>
+    <p>Створюй звички, відмічай виконання, збирай streak.</p>
+
+    <div class="row">
+      {% if user %}
+        <a class="btn primary" href="/dashboard">open dashboard</a>
+      {% else %}
+        <a class="btn primary" href="/register">create user</a>
+        <a class="btn" href="/login">login</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="panel alt">
+    <div class="k">FEATURES</div>
+    <ul class="list">
+      <li>habits + targets/day</li>
+      <li>done_today counter</li>
+      <li>streak increment on completion</li>
+      <li>admin users management</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

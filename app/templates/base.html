@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title if title else "HabitHQ" }}</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="frame">
+    <header class="top">
+      <a class="logo" href="/">HabitHQ</a>
+
+      <nav class="nav">
+        {% if user %}
+          <a href="/dashboard">/dashboard</a>
+          {% if user.is_admin %}
+            <a href="/admin/users">/admin</a>
+          {% endif %}
+          <form method="post" action="/logout" class="inline">
+            <button class="btn" type="submit">logout</button>
+          </form>
+        {% else %}
+          <a href="/login">/login</a>
+          <a href="/register">/register</a>
+          <a href="/admin/login">/admin/login</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    {% if msg %}
+      <div class="banner">> {{ msg }}</div>
+    {% endif %}
+
+    <main class="main">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="foot">HabitHQ — local tracker • SQLite • FastAPI</footer>
+  </div>
+</body>
+</html>

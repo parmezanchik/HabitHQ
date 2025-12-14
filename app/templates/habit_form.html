@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel wide">
+  <div class="k">NEW HABIT</div>
+  {% if error %}<div class="err">! {{ error }}</div>{% endif %}
+
+  <form method="post" action="/habits/new" class="form">
+    <label>title</label>
+    <input name="title" required placeholder="e.g. 10 min reading" />
+    <label>target_per_day (1..20)</label>
+    <input name="target_per_day" type="number" min="1" max="20" value="1" required />
+    <button class="btn primary" type="submit">save</button>
+    <a class="btn" href="/dashboard">back</a>
+  </form>
+</div>
+{% endblock %}

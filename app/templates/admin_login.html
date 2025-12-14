@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel wide">
+  <div class="k">ADMIN</div>
+  <h2>admin login</h2>
+  {% if error %}<div class="err">! {{ error }}</div>{% endif %}
+  <form method="post" action="/admin/login" class="form">
+    <label>email</label><input name="email" type="email" required />
+    <label>password</label><input name="password" type="password" required />
+    <button class="btn primary" type="submit">enter admin</button>
+  </form>
+</div>
+{% endblock %}

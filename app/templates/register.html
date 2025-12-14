@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="panel wide">
+  <div class="k">AUTH</div>
+  <h2>register</h2>
+
+  {% if error %}
+    <div class="err">! {{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="/register" class="form">
+    <label>email</label>
+    <input
+      name="email"
+      type="email"
+      placeholder="user@example.com"
+      required
+    />
+
+    <label>username</label>
+    <input
+      name="username"
+      type="text"
+      placeholder="nickname"
+      minlength="3"
+      required
+    />
+
+    <label>password</label>
+    <input
+      name="password"
+      type="password"
+      placeholder="••••••••"
+      minlength="6"
+      required
+    />
+
+    <button class="btn primary" type="submit">
+      create account
+    </button>
+
+    <a class="btn" href="/login">
+      already have account?
+    </a>
+  </form>
+</div>
+{% endblock %}

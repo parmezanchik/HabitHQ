@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+  <div class="panel wide">
+    <div class="row between">
+      <div>
+        <div class="k">USER</div>
+        <h2>{{ user.username }}</h2>
+        <div class="muted">{{ user.email }}</div>
+      </div>
+      <a class="btn primary" href="/habits/new">+ new habit</a>
+    </div>
+  </div>
+
+  <div class="panel wide">
+    <div class="k">HABITS</div>
+
+    {% if habits|length == 0 %}
+      <div class="muted">no habits yet</div>
+    {% else %}
+      <div class="table">
+        {% for h in habits %}
+          <div class="tr">
+            <div class="td">
+              <div class="title">{{ h.title }}</div>
+              <div class="muted">target/day: {{ h.target_per_day }} • done today: {{ h.done_today }} • streak: {{ h.streak }}</div>
+            </div>
+
+            <div class="td right">
+              <form method="post" action="/habits/{{ h.id }}/tick" class="inline">
+                <button class="btn primary" type="submit">tick</button>
+              </form>
+              <form method="post" action="/habits/{{ h.id }}/reset_today" class="inline">
+                <button class="btn" type="submit">reset</button>
+              </form>
+              <form method="post" action="/habits/{{ h.id }}/delete" class="inline">
+                <button class="btn danger" type="submit">delete</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
